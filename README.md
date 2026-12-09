@@ -11,9 +11,14 @@ Abra o `index.html` no navegador, ou acesse a versão publicada no GitHub Pages.
 - `index.html`: estrutura da página.
 - `styles.css`: aparência.
 - `data.js`: textos das etapas e dados das imagens (crédito, licença e link de origem).
-- `app.js`: lógica de navegação.
+- `app.js`: lógica de navegação, gesto de arrastar e botão de instalação.
+- `manifest.webmanifest`, `sw.js` e `icon-*.png`: fazem dele um PWA instalável, que funciona offline depois da primeira visita.
 
 Para mudar um texto ou trocar uma imagem, edite apenas o `data.js`.
+
+## Instalar no celular
+
+Abra o site no Chrome do Android e use **Instalar como app** (ou o menu do navegador → *Adicionar à tela inicial*). No iPhone, use o Safari → Compartilhar → *Adicionar à Tela de Início*. Para o app buscar uma versão nova depois de uma mudança, aumente o valor de `VERSAO` em `sw.js`.
 
 ## Publicar no GitHub Pages
 

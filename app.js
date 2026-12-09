@@ -50,7 +50,8 @@
     return figura;
   }
 
-  function mostrar(indice) {
+  function mostrar(indice, primeira) {
+    const direcao = indice >= atual ? "vindo-da-direita" : "vindo-da-esquerda";
     atual = indice;
     const etapa = ETAPAS[atual];
 
@@ -69,6 +70,12 @@
 
     etapaEl.append(criarMidia(etapa), cabecalho, titulo, texto);
 
+    etapaEl.classList.remove("vindo-da-direita", "vindo-da-esquerda");
+    if (!primeira) {
+      void etapaEl.offsetWidth; // reinicia a animação
+      etapaEl.classList.add(direcao);
+    }
+
     contadorEl.textContent = (atual + 1) + " de " + ETAPAS.length;
     btnAnterior.disabled = atual === 0;
     btnProxima.disabled = atual === ETAPAS.length - 1;
@@ -81,7 +88,14 @@
       }
     });
 
-    etapaEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    const ativo = indiceEl.querySelector('[aria-current="step"]');
+    if (ativo && ativo.scrollIntoView) {
+      ativo.scrollIntoView({ block: "nearest", inline: "center" });
+    }
+
+    if (!primeira) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   function montarIndice() {
@@ -122,7 +136,55 @@
     if (evento.key === "ArrowLeft") btnAnterior.click();
   });
 
+  // Gesto de arrastar para o lado muda de etapa.
+  let inicioX = null;
+  let inicioY = null;
+
+  etapaEl.addEventListener("touchstart", function (e) {
+    inicioX = e.touches[0].clientX;
+    inicioY = e.touches[0].clientY;
+  }, { passive: true });
+
+  etapaEl.addEventListener("touchend", function (e) {
+    if (inicioX === null) return;
+    const dx = e.changedTouches[0].clientX - inicioX;
+    const dy = e.changedTouches[0].clientY - inicioY;
+    inicioX = inicioY = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) btnProxima.click();
+    else btnAnterior.click();
+  }, { passive: true });
+
+  // Botão para instalar o app, quando o navegador permitir.
+  const btnInstalar = document.getElementById("instalar");
+  let convite = null;
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    convite = e;
+    btnInstalar.hidden = false;
+  });
+
+  btnInstalar.addEventListener("click", function () {
+    if (!convite) return;
+    convite.prompt();
+    convite.userChoice.finally(function () {
+      convite = null;
+      btnInstalar.hidden = true;
+    });
+  });
+
+  window.addEventListener("appinstalled", function () {
+    btnInstalar.hidden = true;
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+
   montarIndice();
   montarCreditos();
-  mostrar(0);
+  mostrar(0, true);
 })();

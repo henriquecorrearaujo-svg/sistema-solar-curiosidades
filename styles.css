@@ -211,3 +211,95 @@ main {
     flex-direction: column;
   }
 }
+
+/* ---- Aparência de aplicativo ---- */
+
+.instalar {
+  margin-top: 1rem;
+  background: var(--destaque);
+  color: #06101f;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+.etapa {
+  touch-action: pan-y;
+}
+
+@keyframes entra-direita {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes entra-esquerda {
+  from { opacity: 0; transform: translateX(-28px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.etapa.vindo-da-direita { animation: entra-direita 0.3s ease-out; }
+.etapa.vindo-da-esquerda { animation: entra-esquerda 0.3s ease-out; }
+
+button:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etapa.vindo-da-direita,
+  .etapa.vindo-da-esquerda {
+    animation: none;
+  }
+}
+
+/* Barra de navegação fixa na parte de baixo, como em um app */
+@media (max-width: 700px) {
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  .topo {
+    padding-top: calc(1.5rem + env(safe-area-inset-top));
+  }
+
+  .indice ol {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    margin-inline: -1.25rem;
+    padding: 0 1.25rem 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .indice ol::-webkit-scrollbar { display: none; }
+
+  .indice li { flex: 0 0 auto; scroll-snap-align: center; }
+
+  .controles {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    flex-direction: row;
+    margin: 0;
+    padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
+    background: rgba(19, 26, 46, 0.94);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--borda);
+  }
+
+  .controles button {
+    min-width: 6.5rem;
+    min-height: 44px;
+  }
+}
