@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Uma linha do tempo com fotos de alta qualidade sobre a origem do universo e do sistema solar.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Do Big Bang ao Sistema Solar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Do Big Bang ao Sistema Solar</h1>
+    <p>Uma viagem em seis etapas pela história do universo, com fotos reais de telescópios e sondas.</p>
+  </header>
+
+  <main>
+    <nav class="indice" aria-label="Etapas da linha do tempo">
+      <ol id="indice"></ol>
+    </nav>
+
+    <section id="etapa" class="etapa" aria-live="polite"></section>
+
+    <div class="controles">
+      <button id="anterior" type="button">← Anterior</button>
+      <span id="contador" class="contador"></span>
+      <button id="proxima" type="button">Próxima →</button>
+    </div>
+  </main>
+
+  <footer class="creditos">
+    <h2>Créditos e licenças</h2>
+    <ul id="lista-creditos"></ul>
+    <p class="nota">Os textos são resumos próprios, baseados nas notas das agências. Confira os termos de uso de cada imagem no link de origem antes de reutilizá-la.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

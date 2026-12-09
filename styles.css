@@ -1,0 +1,213 @@
+:root {
+  --fundo: #0b1020;
+  --painel: #131a2e;
+  --borda: #24304f;
+  --texto: #e6ebf5;
+  --discreto: #9aa6c2;
+  --destaque: #7cc4ff;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(ellipse at top, #16203d 0%, var(--fundo) 60%) fixed;
+  color: var(--texto);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.topo {
+  text-align: center;
+  padding: 2.5rem 1.25rem 1.5rem;
+}
+
+.topo h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.topo p {
+  margin: 0;
+  color: var(--discreto);
+}
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.indice ol {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.indice button {
+  background: transparent;
+  color: var(--discreto);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.indice button:hover {
+  color: var(--texto);
+  border-color: var(--destaque);
+}
+
+.indice button[aria-current="step"] {
+  background: var(--destaque);
+  color: #06101f;
+  border-color: var(--destaque);
+  font-weight: 600;
+}
+
+.etapa {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 1.25rem;
+  min-height: 420px;
+}
+
+.midia {
+  margin: 0 0 1.25rem;
+}
+
+.midia img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #050812;
+}
+
+.midia figcaption {
+  font-size: 0.8rem;
+  color: var(--discreto);
+  margin-top: 0.5rem;
+}
+
+.sem-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 260px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 50%, #3a2a6e 0%, #0b1020 70%);
+  color: var(--discreto);
+  font-style: italic;
+  padding: 1rem;
+}
+
+.aviso {
+  color: var(--discreto);
+  font-style: italic;
+}
+
+.periodo {
+  margin: 0;
+  color: var(--destaque);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.etapa h2 {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1.5rem;
+}
+
+.texto {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.controles button {
+  background: var(--painel);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.controles button:hover:not(:disabled) {
+  border-color: var(--destaque);
+}
+
+.controles button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.contador {
+  color: var(--discreto);
+  font-size: 0.9rem;
+}
+
+.creditos {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  border-top: 1px solid var(--borda);
+  color: var(--discreto);
+  font-size: 0.9rem;
+}
+
+.creditos h2 {
+  font-size: 1.1rem;
+  color: var(--texto);
+}
+
+.creditos ul {
+  padding-left: 1.2rem;
+}
+
+.creditos a {
+  color: var(--destaque);
+}
+
+.nota {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .etapa {
+    min-height: 0;
+    padding: 0.9rem;
+  }
+
+  .sem-foto {
+    height: 180px;
+  }
+
+  .controles {
+    flex-direction: column;
+  }
+}
